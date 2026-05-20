@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инструкция по прохождению экзамена - ПК МУКР</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Figtree:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #8B0000;
+            --primary-dark: #5A0000;
+            --primary-light: #A52A2A;
+            --secondary: #D4AF37;
+            --accent: #FF6B6B;
+            --light: #FFF5F5;
+            --dark: #2C2C2C;
+            --gray: #8C8C8C;
+            --success: #2ecc71;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(139, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-scrolled {
+            padding: 10px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: var(--secondary);
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover i {
+            transform: rotate(-10deg);
+        }
+
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .logo span {
+            color: var(--secondary);
+            display: block;
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            margin-bottom: 40px;
+            color: var(--light);
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary) 0%, #FFD700 100%);
+            color: var(--primary);
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--accent) 0%, #FF8E8E 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Instructions Section */
+        .section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 36px;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 20px auto 0;
+            font-size: 1rem;
+        }
+
+        .instructions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .instruction-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary);
+        }
+
+        .instruction-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .instruction-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 30px;
+            margin: 20px auto;
+            box-shadow: 0 5px 15px rgba(139, 0, 0, 0.3);
+        }
+
+        .instruction-body {
+            padding: 25px;
+        }
+
+        .instruction-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--dark);
+            text-align: center;
+        }
+
+        .instruction-text {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .instruction-steps {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .instruction-steps li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .instruction-steps li:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 15px;
+            font-size: 14px;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content h4 {
+            font-size: 16px;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .step-content p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* Grading System */
+        .grading-system {
+            background: var(--light);
+            padding: 80px 0;
+        }
+
+        .grading-title {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .grading-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .grade-item {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .grade-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .grade-percentage {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .grade-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .grade-description {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Tips Section */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .tip-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .tip-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(139, 0, 0, 0.2);
+        }
+
+        .tip-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .tip-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: var(--light);
+            padding: 80px 0;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question {
+            padding: 20px;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .faq-question:hover {
+            background: rgba(139, 0, 0, 0.05);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 500px;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        .main-footer {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .footer-column a:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 40px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero-title {
+                font-size: 36px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .instructions-grid,
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 18px;
+            }
+            
+            .hero-title {
+                font-size: 30px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .grading-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div>
+                        <h1>Политехнический колледж МУКР</h1>
+                        <span>Качественное образование для успешного будущего</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="overlay"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Инструкция по прохождению экзамена</h1>
+                    <p class="hero-subtitle">Узнайте все правила и требования для успешной сдачи экзаменов в ПК МУКР</p>
+                    <div class="hero-buttons">
+                        <a href="#instructions" class="btn"><i class="fas fa-book-open"></i> Подробная инструкция</a>
+                        <a href="#grading" class="btn btn-secondary"><i class="fas fa-chart-bar"></i> Система оценивания</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section" id="instructions">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Подробная инструкция</h2>
+                    <p>Следуйте этим шагам для успешного прохождения экзамена</p>
+                </div>
+                <div class="instructions-grid">
+                    <div class="instruction-card fade-in">
+                        <div class="instruction-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="instruction-body">
+                            <h3>Подготовка к экзамену</h3>
+                            <p class="instruction-text">Что нужно сделать перед началом экзамена</p>
+                            <ul class="instruction-steps">
+                                <li>
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h4>Регистрация</h4>
+                                        <p>Зарегистрируйтесь в системе за 15 минут до начала экзамена</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h4>Проверка оборудования</h4>
+                                        <p>Убедитесь, что ваше устройство и интернет-соединение работают стабильно</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h4>Подготовка документов</h4>
+                                        <p>Имейте при себе студенческий билет или удостоверение личности</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="instruction-card fade-in">
+                        <div class="instruction-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <div class="instruction-body">
+                            <h3>Процесс экзамена</h3>
+                            <p class="instruction-text">Как проходит онлайн-экзамен</p>
+                            <ul class="instruction-steps">
+                                <li>
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h4>Вход в систему</h4>
+                                        <p>Используйте свои учетные данные для входа в экзаменационную систему</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h4>Инструктаж</h4>
+                                        <p>Внимательно прочитайте правила и инструкции перед началом</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h4>Выполнение заданий</h4>
+                                        <p>Решайте задания последовательно, следите за временем</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="instruction-card fade-in">
+                        <div class="instruction-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div class="instruction-body">
+                            <h3>После экзамена</h3>
+                            <p class="instruction-text">Что делать после завершения тестирования</p>
+                            <ul class="instruction-steps">
+                                <li>
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h4>Проверка ответов</h4>
+                                        <p>Убедитесь, что ответили на все вопросы перед отправкой</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h4>Отправка результатов</h4>
+                                        <p>Нажмите кнопку "Завершить тест" для фиксации результатов</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h4>Ожидание результатов</h4>
+                                        <p>Результаты будут доступны в личном кабинете в течение 3 дней</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section" id="grading">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Система оценивания</h2>
+                    <p>Критерии оценки знаний на экзамене</p>
+                </div>
+                <div class="grading-system">
+                    <h3 class="grading-title">Шкала оценивания</h3>
+                    <div class="grading-grid">
+                        <div class="grade-item fade-in">
+                            <div class="grade-percentage">100-85%</div>
+                            <div class="grade-label">Отлично (5)</div>
+                            <div class="grade-description">Продемонстрировано отличное понимание материала, все задания выполнены правильно</div>
+                        </div>
+                        <div class="grade-item fade-in">
+                            <div class="grade-percentage">84-70%</div>
+                            <div class="grade-label">Хорошо (4)</div>
+                            <div class="grade-description">Хорошее понимание материала, допущены незначительные ошибки</div>
+                        </div>
+                        <div class="grade-item fade-in">
+                            <div class="grade-percentage">69-50%</div>
+                            <div class="grade-label">Удовлетворительно (3)</div>
+                            <div class="grade-description">Основной материал усвоен, но есть существенные пробелы в знаниях</div>
+                        </div>
+                        <div class="grade-item fade-in">
+                            <div class="grade-percentage">Менее 50%</div>
+                            <div class="grade-label">Неудовлетворительно (2)</div>
+                            <div class="grade-description">Материал не усвоен, требуется повторное изучение и пересдача</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Полезные советы</h2>
+                    <p>Рекомендации для успешной сдачи экзамена</p>
+                </div>
+                <div class="tips-grid">
+                    <div class="tip-card fade-in">
+                        <div class="tip-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Подготовка</h3>
+                        <p>Начинайте готовиться заранее, повторяйте материал регулярно. Используйте разные методы обучения: чтение, конспектирование, решение практических задач.</p>
+                    </div>
+                    
+                    <div class="tip-card fade-in">
+                        <div class="tip-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Тайм-менеджмент</h3>
+                        <p>Распределите время на экзамене равномерно. Не задерживайтесь слишком долго на сложных вопросах - пометьте их и вернитесь позже.</p>
+                    </div>
+                    
+                    <div class="tip-card fade-in">
+                        <div class="tip-icon">
+                            <i class="fas fa-check-double"></i>
+                        </div>
+                        <h3>Проверка ответов</h3>
+                        <p>Всегда оставляйте время для проверки своих ответов. Убедитесь, что поняли вопросы правильно и не пропустили ни одного задания.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section faq-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Часто задаваемые вопросы</h2>
+                    <p>Ответы на самые популярные вопросы об экзаменах</p>
+                </div>
+                <div class="faq-container">
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">
+                            <span>Что делать, если у меня проблемы с интернет-соединением во время экзамена?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>В случае проблем с соединением система автоматически приостановит экзамен. У вас будет 10 минут для восстановления связи. Если проблема не решена в течение этого времени, свяжитесь с технической поддержкой по телефону +996 (312) 61-37-55.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">
+                            <span>Можно ли пользоваться учебными материалами во время экзамена?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Использование любых учебных материалов, заметок или посторонней помощи запрещено. Экзамен контролируется системой прокторинга, и нарушения могут привести к аннулированию результатов.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">
+                            <span>Как подать апелляцию на результаты экзамена?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Апелляцию можно подать в течение 3 рабочих дней после публикации результатов. Для этого необходимо заполнить форму в личном кабинете и указать причину апелляции с обоснованием.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">
+                            <span>Что будет, если я не успею завершить экзамен в отведенное время?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>По истечении времени экзамен автоматически завершится, и все данные будут сохранены. Ответы на вопросы, которые вы не успели отправить, не будут засчитаны.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>О колледже</h3>
+                    <p>Политехнический колледж МУКР - современное образовательное учреждение, предоставляющее качественное профессиональное образование по востребованным специальностям.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/pc.iuk.mukr.kg/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.youtube.com/channel/UC1ick_tSmhXRuZMUU0hINcw"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.instagram.com/pc.iuk.kg"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Экзамены</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Расписание экзаменов</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Результаты</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Апелляция</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Правила поведения</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Помощь</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Техническая поддержка</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Частые вопросы</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Контакты</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Обратная связь</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>г. Бишкек, ул. Чуй 255</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+996 (312) 61-37-55</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@pc.edu.kg</span>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Политехнический колледж МУКР. Все права защищены.</p>
+                <p>Developed by Adelina</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // FAQ accordion
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    // Close all other items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current item
+                    item.classList.toggle('active');
+                });
+            });
+
+            // Intersection Observer for fade-in animations
+            const fadeInElements = document.querySelectorAll('.fade-in');
+            const fadeInObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            fadeInElements.forEach(el => fadeInObserver.observe(el));
+        });
+    </script>
+</body>
+</html>

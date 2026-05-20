@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Политехнический колледж МУКР</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #8B0000;
+            --primary-dark: #5A0000;
+            --primary-light: #A52A2A;
+            --secondary: #D4AF37;
+            --accent: #FF6B6B;
+            --light: #FFF5F5;
+            --dark: #2C2C2C;
+            --gray: #8C8C8C;
+            --success: #2ecc71;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+    
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(139, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-scrolled {
+            padding: 10px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: var(--secondary);
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover i {
+            transform: rotate(-10deg);
+        }
+
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .logo span {
+            color: var(--secondary);
+            display: block;
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .header-actions button {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-actions button:hover {
+            background: var(--secondary);
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+        }
+
+        
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            color: var(--light);
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary) 0%, #FFD700 100%);
+            color: var(--primary);
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent) 0%, #FF8E8E 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        
+        .announcements {
+            background-color: var(--light);
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 36px;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .announcement-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .announcement-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary);
+        }
+
+        .announcement-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .announcement-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .announcement-date {
+            font-size: 14px;
+            opacity: 0.9;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        .announcement-body {
+            padding: 25px;
+        }
+
+        .announcement-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .announcement-text {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .announcement-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .announcement-link:hover {
+            color: var(--primary-dark);
+            gap: 12px;
+        }
+
+        
+        .programs {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .program-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .program-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .program-info {
+            padding: 25px;
+        }
+
+        .program-category {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .program-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+
+        .program-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .program-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .program-details span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        
+        .features {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 80px 0;
+        }
+
+        .features .section-title {
+            color: white;
+        }
+
+        .features .section-title::after {
+            background: linear-gradient(to right, var(--secondary), white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 40px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 50px;
+            color: var(--secondary);
+            margin-bottom: 25px;
+        }
+
+        .feature h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .feature p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        
+        .news {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .news-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .news-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .news-info {
+            padding: 25px;
+        }
+
+        .news-date {
+            color: var(--primary);
+            font-size: 14px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .news-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+            line-height: 1.4;
+        }
+
+        .news-excerpt {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        
+        .about {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 80px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-text h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        
+        .students {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .students-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .students-content h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .students-content p {
+            color: var(--gray);
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        .students-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .student-feature {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .student-feature:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .student-feature i {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .student-feature h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .student-feature p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        
+        .contact {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: var(--primary);
+        }
+
+        .contact-details {
+            margin-bottom: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            font-size: 22px;
+            color: var(--primary);
+            margin-top: 3px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .contact-form {
+            background: var(--light);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .footer-column a:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+        }
+
+        .modal-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 40px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .about-image {
+                height: 300px;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+            
+            nav {
+                order: 3;
+                width: 100%;
+                margin-top: 20px;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h2 {
+                font-size: 36px;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 18px;
+            }
+            
+            .hero h2 {
+                font-size: 30px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .announcement-cards,
+            .program-cards,
+            .news-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header id="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div>
+                        <h1>Политехнический колледж МУКР</h1>
+                        <span>Качественное образование для успешного будущего</span>
+                    </div>
+                </div>
+                <nav id="main-nav">
+                    <ul>
+                        <li><a href="" class="nav-link">Главная</a></li>
+                        <li><a href="#students" class="nav-link">Студентам</a></li>
+                        <li><a href="#about" class="nav-link">О Колледже</a></li>
+                        <li><a href="#" class="nav-link"> <a href="inst.html">Инструкция</a></a></li>
+                        <li><a href="" class="nav-link"><a href="Inde1.html">Экзамен</a></a></li>
+                    </ul>
+                
+                </nav>
+                <div class="header-actions">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                    <button class="mobile-menu-btn" id="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Образование для технологического будущего</h2>
+                <p>Подготовка специалистов в области информационных технологий, машиностроения и строительства</p>
+                <div class="btn-group">
+                    <button class="btn"  id="apply-btn">Подать заявление</button>
+                    <button class="btn btn-outline" id="learn-more-btn">Узнать больше</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="announcements" id="announcements">
+        <div class="container">
+            <h2 class="section-title">Важные объявления</h2>
+            <div class="announcement-cards">
+                <div class="announcement-card">
+                    <div class="announcement-header">
+                        <h3>Приёмная кампания 2024</h3>
+                        <div class="announcement-date">15.03.2024</div>
+                    </div>
+                    <div class="announcement-body">
+                        <p class="announcement-text">Начался приём документов на 2024-2025 учебный год. Срок подачи до 15 августа.</p>
+                        <a href="#" class="announcement-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="announcement-card">
+                    <div class="announcement-header">
+                        <h3>День открытых дверей</h3>
+                        <div class="announcement-date">22.03.2024</div>
+                    </div>
+                    <div class="announcement-body">
+                        <p class="announcement-text">Приглашаем абитуриентов и их родителей на день открытых дверей 30 марта.</p>
+                        <a href="#" class="announcement-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="announcement-card">
+                    <div class="announcement-header">
+                        <h3>Олимпиада по программированию</h3>
+                        <div class="announcement-date">05.04.2024</div>
+                    </div>
+                    <div class="announcement-body">
+                        <p class="announcement-text">Колледж проводит олимпиаду по программированию для учащихся 9-11 классов.</p>
+                        <a href="#" class="announcement-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="programs" id="programs">
+        <div class="container">
+            <h2 class="section-title">Образовательные программы</h2>
+            <div class="program-cards">
+                <div class="program-card">
+                    <div class="program-image">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="program-info">
+                        <div class="program-category">Информационные технологии</div>
+                        <h3 class="program-title">Программирование в компьютерных системах</h3>
+                        <p class="program-description">Подготовка специалистов по разработке, тестированию и сопровождению программного обеспечения.</p>
+                        <div class="program-details">
+                            <span><i class="far fa-clock"></i> 2 года 10 месяцев</span>
+                            <span><i class="fas fa-user-graduate"></i> Очная форма</span>
+                        </div>
+                        <button class="btn program-details-btn">Подробнее</button>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-image">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="program-info">
+                        <div class="program-category">Энергоотделение</div>
+                        <h3 class="program-title"></h3>
+                        <p class="program-description">Подготовка специалистов в области энергетики, энергосберегающих технологий и возобновляемых источников энергии. Обучение на базе 9 и 11 классов.
+
+</p>
+                        <div class="program-details">
+                            <span><i class="far fa-clock"></i> 2 года 10 месяцев</span>
+                            <span><i class="fas fa-user-graduate"></i> Очная форма</span>
+                        </div>
+                        <button class="btn program-details-btn">Подробнее</button>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-image">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <div class="program-info">
+                        <div class="program-category">Отделение связи</div>
+                        <h3 class="program-title"></h3>
+                        <p class="program-description">Подготовка специалистов в области телекоммуникаций, сетей связи и спутниковых технологий. Обучение на базе 9 и 11 классов.</p>
+                        <div class="program-details">
+                            <span><i class="far fa-clock"></i> 2 года 10 месяцев</span>
+                            <span><i class="fas fa-user-graduate"></i> Очная форма</span>
+                            
+                        </div>
+                        <button class="btn program-details-btn">Подробнее</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>О нашем колледже</h2>
+                    <p>Политехнический колледж МУКР - это современное образовательное учреждение, которое готовит высококвалифицированных специалистов для различных отраслей промышленности и IT-сферы.</p>
+                    <p>Наш колледж имеет богатую историю и традиции, сочетая их с современными подходами к образованию. Мы гордимся нашими выпускниками, которые успешно работают в ведущих компаниях страны.</p>
+                    <p>В колледже созданы все условия для качественного обучения: современные лаборатории, опытные преподаватели и тесные связи с предприятиями-партнерами.</p>
+                    <button class="btn">Узнать больше о колледже</button>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-university"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Преимущества обучения</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Практическая направленность</h3>
+                    <p>Обучение с акцентом на практические навыки и реальные проекты</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Опытные преподаватели</h3>
+                    <p>Преподаватели-практики с опытом работы в профильных отраслях</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Трудоустройство</h3>
+                    <p>Помощь в трудоустройстве и сотрудничество с ведущими компаниями</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop-house"></i>
+                    </div>
+                    <h3>Современное оборудование</h3>
+                    <p>Обучение на современном оборудовании и в специализированных лабораториях</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="students" id="students">
+        <div class="container">
+            <div class="students-content">
+                <h2>Студентам</h2>
+                <p>Мы создаем все условия для комфортного обучения и всестороннего развития наших студентов. В колледже работает студенческий совет, спортивные секции и творческие кружки.</p>
+                <div class="students-features">
+                    <div class="student-feature">
+                        <i class="fas fa-book-open"></i>
+                        <h3>Библиотека</h3>
+                        <p>Богатый фонд учебной и научной литературы</p>
+                    </div>
+                    <div class="student-feature">
+                        <i class="fas fa-home"></i>
+                        <h3>Общежитие</h3>
+                        <p>Комфортабельное общежитие для иногородних студентов</p>
+                    </div>
+                    <div class="student-feature">
+                        <i class="fas fa-dumbbell"></i>
+                        <h3>Спорт</h3>
+                        <p>Спортивные секции и современный спортивный зал</p>
+                    </div>
+                    <div class="student-feature">
+                        <i class="fas fa-stethoscope"></i>
+                        <h3>Медобслуживание</h3>
+                        <p>Собственный медицинский кабинет для студентов</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="news">
+        <div class="container">
+            <h2 class="section-title">Новости колледжа</h2>
+            <div class="news-cards">
+                <div class="news-card">
+                    <div class="news-image">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="news-info">
+                        <div class="news-date">12.03.2024</div>
+                        <h3 class="news-title">Студенты колледжа победили в региональном чемпионате WorldSkills</h3>
+                        <p class="news-excerpt">Команда нашего колледжа заняла первое место в компетенции "Веб-дизайн и разработка".</p>
+                        <a href="#" class="announcement-link">Читать далее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-image">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="news-info">
+                        <div class="news-date">05.03.2024</div>
+                        <h3 class="news-title">Мастер-класс от компании-партнёра</h3>
+                        <p class="news-excerpt">Специалисты IT-компании провели мастер-класс по современным фреймворкам для студентов.</p>
+                        <a href="#" class="announcement-link">Читать далее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-image">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="news-info">
+                        <div class="news-date">28.02.2024</div>
+                        <h3 class="news-title">Защита дипломных проектов</h3>
+                        <p class="news-excerpt">Состоялась защита дипломных проектов выпускников специальности "Программирование".</p>
+                        <a href="#" class="announcement-link">Читать далее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Политехнический колледж МУКР</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <p>г. Бишкек, Чуй 255</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <p>+996 (500) 000 000</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p>info@mukr-college.kg</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <p>Пн-Пт: 9:00 - 18:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href=""><i class="fab fa-telegram"></i></a>
+                        <a href=""><i class="fab fa-youtube"></i></a>
+                        <a href=""><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Остались вопросы?</h3>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Ваше имя</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Сообщение</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-accent">Отправить сообщение</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Колледж</h3>
+                    <ul>
+                        <li><a href="#about">О колледже</a></li>
+                        <li><a href="#">История</a></li>
+                        <li><a href="#">Администрация</a></li>
+                        <li><a href="#">Документы</a></li>
+                        <li><a href="#">Вакансии</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Образование</h3>
+                    <ul>
+                        <li><a href="#programs">Специальности</a></li>
+                        <li><a href="#">Расписание</a></li>
+                        <li><a href="#">Электронное обучение</a></li>
+                        <li><a href="#">Библиотека</a></li>
+                        <li><a href="#">Методические материалы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Абитуриентам</h3>
+                    <ul>
+                        <li><a href="#announcements">Приёмная комиссия</a></li>
+                        <li><a href="#">Правила приёма</a></li>
+                        <li><a href="#">Подготовительные курсы</a></li>
+                        <li><a href="#">День открытых дверей</a></li>
+                        <li><a href="#">Часто задаваемые вопросы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Студентам</h3>
+                    <ul>
+                        <li><a href="#students">Расписание</a></li>
+                        <li><a href="#students">Стипендии</a></li>
+                        <li><a href="#students">Общежитие</a></li>
+                        <li><a href="#students">Спорт и творчество</a></li>
+                        <li><a href="#students">Трудоустройство</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 Политехнический колледж МУКР. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <div class="modal" id="application-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-application-modal">&times;</button>
+            <h2 class="modal-title">Подача заявления</h2>
+            <form id="application-form">
+                <div class="form-group">
+                    <label for="applicant-name">ФИО</label>
+                    <input type="text" id="applicant-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="applicant-phone">Телефон</label>
+                    <input type="tel" id="applicant-phone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="applicant-email">Email</label>
+                    <input type="email" id="applicant-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="applicant-program">Выберите программу</label>
+                    <select id="applicant-program" class="form-control" required>
+                        <option value="">-- Выберите программу --</option>
+                        <option value="programming">Программирование в компьютерных системах</option>
+                        <option value="engineering">Технология машиностроения</option>
+                        <option value="construction">Строительство и эксплуатация зданий и сооружений</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">Отправить заявление</button>
+            </form>
+        </div>
+    </div>
+
+
+    <div class="modal" id="search-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-search-modal">&times;</button>
+            <h2 class="modal-title">Поиск по сайту</h2>
+            <div class="form-group">
+                <input type="text" id="search-input" class="form-control" placeholder="Введите поисковый запрос...">
+            </div>
+            <div id="search-results" style="margin-top: 20px; text-align: center; color: var(--gray);">
+                Введите запрос для поиска
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('main-nav').classList.toggle('active');
+        });
+
+        
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+            
+            
+            updateActiveNavLink();
+        });
+
+        
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    
+                    if (window.innerWidth <= 768) {
+                        document.getElementById('main-nav').classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+    
+        const applyBtn = document.getElementById('apply-btn');
+        const applicationModal = document.getElementById('application-modal');
+        const closeApplicationModal = document.getElementById('close-application-modal');
+
+        applyBtn.addEventListener('click', function() {
+            applicationModal.style.display = 'flex';
+        });
+
+        closeApplicationModal.addEventListener('click', function() {
+            applicationModal.style.display = 'none';
+        });
+
+        
+        document.getElementById('application-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Ваше заявление успешно отправлено! Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+            applicationModal.style.display = 'none';
+        });
+
+        
+        document.getElementById('learn-more-btn').addEventListener('click', function() {
+            document.querySelector('.programs').scrollIntoView({ behavior: 'smooth' });
+        });
+
+    
+        document.querySelectorAll('.program-details-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const programTitle = this.closest('.program-card').querySelector('.program-title').textContent;
+                alert(`Подробная информация о программе: ${programTitle}\n\nВ полной версии сайта здесь будет открыта страница с деталями программы.`);
+            });
+        });
+
+        
+        const searchBtn = document.getElementById('search-btn');
+        const searchModal = document.getElementById('search-modal');
+        const closeSearchModal = document.getElementById('close-search-modal');
+        const searchInput = document.getElementById('search-input');
+        const searchResults = document.getElementById('search-results');
+
+        searchBtn.addEventListener('click', function() {
+            searchModal.style.display = 'flex';
+            searchInput.focus();
+        });
+
+        closeSearchModal.addEventListener('click', function() {
+            searchModal.style.display = 'none';
+        });
+
+        searchInput.addEventListener('input', function() {
+            const query = this.value.trim();
+            if (query.length > 2) {
+                
+                const results = [
+                    "Образовательные программы",
+                    "Приёмная кампания 2024",
+                    "Новости колледжа",
+                    "Контакты"
+                ].filter(item => item.toLowerCase().includes(query.toLowerCase()));
+                
+                if (results.length > 0) {
+                    searchResults.innerHTML = results.map(item => 
+                        `<div style="padding: 10px; border-bottom: 1px solid #eee;">${item}</div>`
+                    ).join('');
+                } else {
+                    searchResults.innerHTML = "По вашему запросу ничего не найдено";
+                }
+            } else {
+                searchResults.innerHTML = "Введите запрос для поиска";
+            }
+        });
+
+        
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо за ваше сообщение! Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+        });
+
+        
+        window.addEventListener('click', function(e) {
+            if (e.target === applicationModal) {
+                applicationModal.style.display = 'none';
+            }
+            if (e.target === searchModal) {
+                searchModal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
